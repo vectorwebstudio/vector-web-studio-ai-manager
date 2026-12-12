@@ -2,6 +2,7 @@
 import { GoogleGenAI } from "@google/genai";
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const apiKey = process.env.GEMINI_API_KEY;
 
@@ -19,11 +20,10 @@ Name: Vector Web Studio
 Instagram: @vector.web.studio
 Website: https://vectorwebstudio.netlify.app
 
-Brand identity:
-- Premium black and metallic gold.
-- Luxury digital agency aesthetic.
-- Modern typography.
-- Professional motion graphics.
+Style:
+Premium black and metallic gold.
+Luxury digital agency aesthetic.
+Modern typography and professional motion graphics.
 
 Create original Instagram content for today.
 
@@ -33,10 +33,10 @@ Return ONLY valid JSON with these fields:
   "reel_topic": "Original reel topic",
   "reel_hook": "Attention-grabbing opening",
   "reel_script": "Complete short video script",
-  "scene_1": "Visual description",
-  "scene_2": "Visual description",
-  "scene_3": "Visual description",
-  "scene_4": "Visual description",
+  "scene_1": "Short visual description",
+  "scene_2": "Short visual description",
+  "scene_3": "Short visual description",
+  "scene_4": "Short visual description",
   "reel_caption": "Instagram reel caption",
   "reel_hashtags": "#hashtags",
   "post_headline": "Instagram post headline",
@@ -46,9 +46,9 @@ Return ONLY valid JSON with these fields:
   "call_to_action": "Contact Vector Web Studio"
 }
 
-Make the content original, professional and useful.
 Focus on website design, web development, SEO and AI.
-Avoid repeating generic marketing ideas.
+Make the content original and professional.
+Keep scene descriptions short and suitable for animated graphics.
 `;
 
 async function main() {
@@ -95,11 +95,20 @@ async function main() {
     ].join("\n")
   );
 
-  console.log("Daily content generated successfully!");
-  console.log("Saved in:", outputDir);
+  console.log("Text content generated successfully!");
+
+  console.log("Starting video and image generator...");
+
+  execFileSync("node", ["src/video.js"], {
+    stdio: "inherit"
+  });
+
+  console.log("Daily content generation completed!");
 }
 
 main().catch(error => {
   console.error("AI Manager Error:", error);
   process.exit(1);
 });
+
+  
